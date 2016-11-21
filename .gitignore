@@ -1,0 +1,29 @@
+# Ignorar respaldos de editores de texto
+*.~
+
+# Ignorar archivos extra de R
+.Rproj.user
+.Rhistory
+.RData
+
+# Ignorar archivos extra de LaTeX
+*.log
+*.out
+*.idx
+*.aux
+*.lof
+*.lot
+*.toc
+
+# Ignorar archivos de MSOffice
+*.doc
+*.docx
+*.xlx
+*.xlsx
+
+# Ignorar imágenes y archivos pdf
+*.pdf
+*.png
+*.jpeg
+*.jpg
+
