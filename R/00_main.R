@@ -5,7 +5,7 @@ source('R/01_parametros.R')
 source('R/10_lectura.R')
 
 #________________________________________________________________________
-#source('R/20_preparacion.R')
+source('R/20_preparacion.R')
 
 #________________________________________________________________________
-#source('R/30_escritura.R')
+source('R/30_escritura.R')
