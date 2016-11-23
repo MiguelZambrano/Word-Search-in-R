@@ -1,9 +1,8 @@
-#############################################################################
-#### Programa para generar sopas de letras y escribirlos mediante LaTeX. ####
-#############################################################################
+############################################################################
+#### Programa para generar sopas de letras y escribirlas mediante LaTeX ####
+############################################################################
 
 Ideas para iniciar el script:
 
-- Utilizar regexps para filtrar las palabras de entrada.
-- Crear el modelo en LaTeX
-- Hacer los primeros cálculos para el tamaño mínimo de la matriz
+- Utilizar regexps para filtrar las palabras de entrada (cambiar todo a mayúsculas, evitar palabras con espacios, eliminar tildes).
+- Crear el modelo en XeLaTeX (incluir las palabras antes de la matriz, incluir soluciones?).
