@@ -8,15 +8,14 @@ data <- gsub("Í", "I", data)
 data <- gsub("Ó", "O", data)
 data <- gsub("Ú", "U", data)
 data[grepl('\\s', data)] <- NA
+data[nchar(data) > 15 | nchar(data) < 3] <- NA
 
 data <- data.frame(data)
 for (j in 1:length(data)) {
-  # if (!is.na(data[unlist(lapply(data[j],nchar)) > 15,j])){
-    # data[unlist(lapply(data[j],nchar)) > 15,j] <- NA}
   data[duplicated(data[j]),j] <- NA
 }
 
-data <- data[colSums(!is.na(data)) >= 5]
+data <- data[colSums(!is.na(data)) >= 5 & colSums(!is.na(data)) <= 15]
 
 list_data <- list()
 for (i in 1:length(data)) {
