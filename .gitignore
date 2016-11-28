@@ -2,9 +2,9 @@
 *.~
 
 # Ignorar archivos extra de R
-.Rproj.user
-.Rhistory
-.RData
+*.Rproj.user
+*.Rhistory
+*.RData
 
 # Ignorar archivos extra de LaTeX
 *.log
