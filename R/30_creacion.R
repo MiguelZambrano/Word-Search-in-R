@@ -1,7 +1,7 @@
 load(paste0(parametros$RData.dir, '/list_data.RData'))
 
 # Función para colocar palabras según coordenadas y dirección
-coloca <- function (x,y,dir,palabra,base){
+coloca <- function (x,y,dir,palabra,base,size=size){
   if (dir == 1) {dx <-  1; dy <-  0}
   if (dir == 2) {dx <-  1; dy <- -1}
   if (dir == 3) {dx <-  0; dy <-  1}
@@ -13,9 +13,11 @@ coloca <- function (x,y,dir,palabra,base){
   ind <- 0:(nchar(palabra)-1)
   dirx <- dx*ind
   diry <- dy*ind
-  if (all(palabra!=base[cbind(x + dirx, y + diry)],na.rm = TRUE)){
-    base[cbind(x + dirx, y + diry)] <- palabra
-    return(base)
+  if (all(x0+dirx <= size & x0+dirx >= 1) & all(y0+diry <= size & y0+diry >= 1)){
+    if (all(palabra!=base[cbind(x + dirx, y + diry)],na.rm = TRUE)){
+      base[cbind(x + dirx, y + diry)] <- unlist(strsplit(palabra,''))
+      return(base)
+    }
   }
   return(FALSE)
 }
@@ -33,16 +35,15 @@ for (i in 1:length(list_data)) {
   base <- matrix(rep(NA,size*size),nrow = size,ncol = size)
   # Ciclo para cada palabra
   # for (k in 1:w) {
-  k <- 1 # <-! Quitar!
+  k <- w[1] # <-! Quitar!
     # Generar posición
     x0 <- sample(1:size,1)
     y0 <- sample(1:size,1)
     # Elegir dirección aleatoria y almacenear el orden de las direcciones
     dir <- sample(1:8,8)
-    # Verificar si la palabra entra en la matriz
-    
-    # Verificar si no hay inconsistencias
-
+    for (l in dir){
+      coloca(x0,y0,l,k,base,size)
+    }
     
   # Crear distribución de caracteres aleatorios para rellenar la matriz
   wsw <- paste(w, collapse = '')
@@ -63,3 +64,4 @@ for (i in 1:length(list_data)) {
 save(w_search, file = paste0(parametros$RData.dir, '/w_search.RData'))
 
 rm(list = ls()[ls() != 'parametros'])
+gc()
