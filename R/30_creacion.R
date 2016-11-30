@@ -14,7 +14,7 @@ coloca <- function (x,y,dir,palabra,base,size=size){
   dirx <- dx*ind
   diry <- dy*ind
   if (all(x0+dirx <= size & x0+dirx >= 1) & all(y0+diry <= size & y0+diry >= 1)){
-    if (all(palabra!=base[cbind(x + dirx, y + diry)],na.rm = TRUE)){
+    if (all(unlist(strsplit(palabra,''))==base[cbind(x + dirx, y + diry)],na.rm = TRUE)){
       base[cbind(x + dirx, y + diry)] <- unlist(strsplit(palabra,''))
       return(base)
     }
@@ -34,18 +34,25 @@ for (i in 1:length(list_data)) {
   # Generación de la matriz vacía
   base <- matrix(rep(NA,size*size),nrow = size,ncol = size)
   # Ciclo para cada palabra
-  # for (k in 1:w) {
-  k <- w[1] # <-! Quitar!
+  for (k in w) {
     # Generar posición
-    x0 <- sample(1:size,1)
-    y0 <- sample(1:size,1)
-    # Elegir dirección aleatoria y almacenear el orden de las direcciones
-    dir <- sample(1:8,8)
-    for (l in dir){
-      coloca(x0,y0,l,k,base,size)
+    logi <- TRUE
+    while (logi){
+      x0 <- sample(1:size,1)
+      y0 <- sample(1:size,1)
+      # Elegir dirección aleatoria y almacenear el orden de las direcciones
+      dir <- sample(1:8,8)
+      for (l in dir){
+        if (!is.logical(coloca(x0,y0,l,k,base,size))){
+          base <- coloca(x0,y0,l,k,base,size)
+          logi <- FALSE
+          break}
+        else {logi <- TRUE}
+      }
     }
-    
+  }
   # Crear distribución de caracteres aleatorios para rellenar la matriz
+  blanco <- sum(is.na(base))
   wsw <- paste(w, collapse = '')
   c <- names(table(unlist(strsplit(wsw,'')))[table(unlist(strsplit(wsw,''))) > 2])
   ll <- length(c)
@@ -54,11 +61,10 @@ for (i in 1:length(list_data)) {
   b <- rep((0.65)*(1/length(LETTERS)),lml)
   a <- rep((1 - sum(b))/ll,ll)
   prob <- c(a,b)
+  relleno <- sample(dict,blanco,replace = TRUE,prob = prob)
+  base[is.na(base)] <- relleno
   
-
-  # Generación de la matriz con la distribución de caracteres aleatorios generada
-  # base <- matrix(sample(dict,size*size,replace = TRUE,prob = prob),nrow = size,ncol = size) 
-  
+  w_search[[i]] <- base
 }
 
 save(w_search, file = paste0(parametros$RData.dir, '/w_search.RData'))
