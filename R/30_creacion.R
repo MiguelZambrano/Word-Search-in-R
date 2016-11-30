@@ -64,7 +64,7 @@ for (i in 1:length(list_data)) {
   relleno <- sample(dict,blanco,replace = TRUE,prob = prob)
   base[is.na(base)] <- relleno
   
-  w_search[[i]] <- base
+  w_search[[i]]<- list(lista = w, base = base)
 }
 
 save(w_search, file = paste0(parametros$RData.dir, '/w_search.RData'))
