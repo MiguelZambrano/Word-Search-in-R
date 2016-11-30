@@ -5,3 +5,4 @@ data <- matrix(unlist(data),nrow=length(data),byrow=TRUE)
 save(data, file = paste0(parametros$RData.dir, '/data.RData'))
 
 rm(list = ls()[ls() != 'parametros'])
+gc()

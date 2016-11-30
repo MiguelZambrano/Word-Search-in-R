@@ -25,3 +25,4 @@ for (i in 1:length(data)) {
 save(list_data, file = paste0(parametros$RData.dir, '/list_data.RData'))
 
 rm(list = ls()[ls() != 'parametros'])
+gc()
