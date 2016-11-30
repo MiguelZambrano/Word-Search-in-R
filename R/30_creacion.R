@@ -1,6 +1,6 @@
 load(paste0(parametros$RData.dir, '/list_data.RData'))
 
-# Función para colocar palabras según coordenadas y dirección
+# Función para colocar palabras según coordenadas y dirección---------------------------------------
 coloca <- function (x,y,dir,palabra,base,size=size){
   if (dir == 1) {dx <-  1; dy <-  0}
   if (dir == 2) {dx <-  1; dy <- -1}
@@ -24,7 +24,7 @@ coloca <- function (x,y,dir,palabra,base,size=size){
 
 w_search <- list()
 for (i in 1:length(list_data)) {
-  # Cálculo del tamaño de la matriz (mínimo 8, máximo 16, 
+  # Cálculo del tamaño de la matriz (mínimo 8, máximo 16, ------------------------------------------
   # todas las posiciones iniciales para las palabras son factibles)
   w <- unlist(list_data[i])
   l <- length(w)
@@ -33,7 +33,7 @@ for (i in 1:length(list_data)) {
   size <- ifelse(size < 8,8,ifelse(size <= 16,size,16))
   # Generación de la matriz vacía
   base <- matrix(rep(NA,size*size),nrow = size,ncol = size)
-  # Ciclo para cada palabra
+  # Ciclo para cada palabra-------------------------------------------------------------------------
   for (k in w) {
     # Generar posición
     logi <- TRUE
@@ -51,7 +51,7 @@ for (i in 1:length(list_data)) {
       }
     }
   }
-  # Crear distribución de caracteres aleatorios para rellenar la matriz
+  # Crear distribución de caracteres aleatorios para rellenar la matriz-----------------------------
   blanco <- sum(is.na(base))
   wsw <- paste(w, collapse = '')
   c <- names(table(unlist(strsplit(wsw,'')))[table(unlist(strsplit(wsw,''))) > 2])
