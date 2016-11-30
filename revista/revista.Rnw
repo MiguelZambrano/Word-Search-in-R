@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\begin{document}
+
+<<echo=FALSE,eval=TRUE,fig.keep='none',results = 'asis',comment = ''>>=
+for (j in 1:length(w_search)) {
+  cat( paste0('\\input{include/sopas_', j, '.tex}\n'))
+  cat('\\clearpage\n')
+}
+rm(j)
+@
+
+\end{document}
