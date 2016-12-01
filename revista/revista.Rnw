@@ -1,14 +1,18 @@
-\documentclass{article}
+\documentclass[a4paper]{article}
 \usepackage[spanish]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[top=1cm,left=1cm,right=1cm,bottom=2cm]{geometry}
 
 \begin{document}
-
+\huge
 <<echo=FALSE,eval=TRUE,fig.keep='none',results = 'asis',comment = ''>>=
 for (j in 1:length(w_search)) {
-  cat( paste0('\\input{include/sopas_', j, '.tex}\n'))
-  cat('\\clearpage\n')
+  lista <- w_search[[j]]$lista
+  cat( paste0('\\centering
+              \\includegraphics[width=\\textwidth]{include/sopas_', j, '.pdf}\n'))
+  cat('Palabras para buscar: ', lista,
+      '\\clearpage\n')
 }
 rm(j)
 @
