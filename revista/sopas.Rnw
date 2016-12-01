@@ -1,13 +1,19 @@
-<<tabla,echo=FALSE,eval=TRUE,results = "asis",comment = "">>=
+<<sopas,echo=FALSE,eval=TRUE,results = "asis",comment = "">>=
 tabla <- w_search[[j]]$base
-lista <- w_search[[j]]$lista
+columnas <- paste(c(rep('c:',ncol(tabla)-1),'c'), sep = '', collapse = '')
 XD <- xtable(tabla, align)
-cat('\\begin{table}[h]
-\\centering
-\\begin{tabular}{',c('|',paste0(rep('c',ncol(tabla)),'|')),'}')
+cat('\\documentclass[border=5pt]{standalone}
+\\usepackage[spanish]{babel}
+\\usepackage[T1]{fontenc}
+\\usepackage[utf8]{inputenc}
+\\usepackage[thinlines]{easytable}
+\\renewcommand{\\familydefault}{\\sfdefault}
+\\begin{document}
+
+\\huge
+\\begin{TAB}(e,1cm,1cm)',paste0('{|',columnas,'|}{|',columnas,'|}'))
 print(XD, include.rownames = FALSE, include.colnames = FALSE, 
-      only.contents = TRUE, table.placement="h", hline.after = c(0:nrow(tabla)))
-cat('\\end{tabular}
-\\end{table}')
-cat('Palabras para buscar: ', lista)
+      only.contents = TRUE, table.placement="h", hline.after = NULL)
+cat('\\end{TAB}
+    \\end{document}')
 @
