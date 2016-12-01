@@ -7,7 +7,7 @@ dbg<-FALSE
 quiet<-TRUE
 
 for (j in 1:length(w_search)) {
-  knit(input = "sopas.Rnw",
+  knit2pdf(input = "sopas.Rnw",
        output = paste0('include/sopas_', j, '.tex'),
        quiet = quiet, encoding = 'utf8')
 }
