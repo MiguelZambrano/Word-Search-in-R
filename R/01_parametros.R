@@ -1,4 +1,3 @@
-library(extrafont)
 library(knitr)
 library(xtable)
 
