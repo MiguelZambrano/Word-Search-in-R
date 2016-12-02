@@ -29,3 +29,4 @@ revista/include/*.tex
 *.jpeg
 *.jpg
 
+.Rproj.user

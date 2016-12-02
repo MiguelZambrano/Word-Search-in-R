@@ -1,10 +1,58 @@
-\documentclass[a4paper]{article}
+\documentclass[a4paper,twoside]{article}
 \usepackage[spanish]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[top=1cm,left=1cm,right=1cm,bottom=2cm]{geometry}
+\usepackage[top=2cm,left=1cm,right=1cm,bottom=2cm]{geometry}
+\usepackage{textcomp}
+\usepackage{tikz}
+\newenvironment{bottompar}{\par\vspace*{\fill}}{\clearpage}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fancyhdr}
+
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{2pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[LE,RO]{\bf Sopas de letras}
+\fancyhead[LO,RE]{Versión 1.0}
+\fancyfoot[LE]{%
+\noindent%
+\protect\circled{\thepage}%
+\tikz[baseline]{\draw[color=black, line width=2pt] (0, 0) -- (18, 0);}%
+}
+\fancyfoot[RO]{%
+\noindent%
+\tikz[baseline]{\draw[color=black, line width=2pt] (0, 0) -- (18, 0);}%
+\protect\circled{\thepage}%
+}
+
+
+\newcommand*\circled[1]{%
+\tikz[baseline]{\node[color=black, shape=circle,%
+    draw, inner sep=4pt, line width=2pt] (char) {#1};}}
+
 
 \begin{document}
+\thispagestyle{empty}
+\begin{center}
+Página de título\\
+Sopas de letras\\
+Versión 1.0
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\begin{bottompar}
+\noindent {\bf Sopas de letras}\\
+Versión 1.0\\
+Por: Miguel Zambrano\\
+Diciembre 2016
+\textcopyleft CopyLeft\\
+{\small ALL WRONGS RESERVED}
+\end{bottompar}
+
+\clearpage
+\setcounter{page}{1}
 \huge
 <<echo=FALSE,eval=TRUE,fig.keep='none',results = 'asis',comment = ''>>=
 for (j in 1:length(w_search)) {
