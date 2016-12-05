@@ -29,8 +29,8 @@ for (i in 1:length(list_data)) {
   w <- unlist(list_data[i])
   l <- length(w)
   maxchar <- max(unlist(lapply(w,nchar)))
-  size <- maxchar + ifelse(l <= 5,1,ifelse(l <= 10,2,3))
-  size <- ifelse(size < 8,8,ifelse(size <= 16,size,16))
+  size <- maxchar + ifelse(l <= 5,2,ifelse(l <= 10,4,6))
+  size <- ifelse(size < 8,8,ifelse(size <= 20,size,20))
   # Generación de la matriz vacía
   base <- matrix(rep(NA,size*size),nrow = size,ncol = size)
   # Ciclo para cada palabra-------------------------------------------------------------------------

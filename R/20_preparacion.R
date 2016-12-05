@@ -15,7 +15,7 @@ for (j in 1:length(data)) {
   data[duplicated(data[j]),j] <- NA
 }
 
-data <- data[colSums(!is.na(data)) >= 5 & colSums(!is.na(data)) <= 15]
+data <- data[colSums(!is.na(data)) >= 5 & colSums(!is.na(data)) <= 20]
 
 list_data <- list()
 for (i in 1:length(data)) {
