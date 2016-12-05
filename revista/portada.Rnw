@@ -1,0 +1,39 @@
+\documentclass[a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{shapes}
+\usepackage{mathpazo}
+\usetikzlibrary{calc,positioning}
+
+\begin{document}
+\begin{titlepage}
+\begin{tikzpicture}[overlay,remember picture]
+    \coordinate (O) at (current page.south west);
+    \draw (current page.west) [black,line width=6pt,xshift=-1cm] circle (550pt);
+    \draw (current page.west) [gray,line width=2pt,xshift=-1cm] circle (460pt);
+
+<<letras, echo=FALSE,eval=TRUE,results = "asis",comment = "">>=
+tot <- 150
+y <- round(runif(tot,-24,4),1)
+xl <- -4
+xu <- round(sqrt(16*16-(y+10)^2)-7,digits=1)
+x <- round(runif(tot,xl,xu),1)
+l <- sample(LETTERS,tot,replace = TRUE)
+alpha <- round(runif(tot,0.4,1),1)
+rot <- sample(1:360,tot,replace = TRUE)
+letras <- data.frame(l,x,y,alpha,rot)
+for (k in 1:tot){
+    cat('\\node at (',letras[k,]$x,',',letras[k,]$y,') [black,opacity=',letras[k,]$alpha,',rotate=',letras[k,]$rot,',font=\\bf\\sffamily\\Huge] {',letras[k,]$l,'};','\n',sep='')
+}
+
+@
+
+    \node at (current page.south east) [%
+        align=right,
+        above=0.5cm,
+        text=red,
+        xshift=-3cm,
+        font=\fontsize{50}{60}\selectfont
+    ] {Sopas};
+\end{tikzpicture}
+\end{titlepage}
+\end{document}

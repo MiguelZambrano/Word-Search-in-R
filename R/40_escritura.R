@@ -6,6 +6,9 @@ setwd(wdinf)
 dbg<-FALSE
 quiet<-TRUE
 
+knit2pdf(input = "portada.Rnw", output = paste0('include/portada.tex'),
+         quiet = quiet, encoding = 'utf8')
+
 for (j in 1:length(w_search)) {
   knit2pdf(input = "sopas.Rnw",
        output = paste0('include/sopas_', j, '.tex'),
